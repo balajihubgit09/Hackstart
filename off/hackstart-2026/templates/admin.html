@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ 'Organizer sign-in' if login else 'Student check-in' }} · HackStart 2026</title>
+  <link rel="icon" href="{{ url_for('static', filename='bolt.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+  <script defer src="{{ url_for('static', filename='roster.js') }}"></script>
+</head>
+<body>
+<header><div class="wrap portal-nav">
+  <a class="brand" href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='bolt.svg') }}" width="35" height="35" alt="">HackStart<span class="brandyear">’26</span></a>
+  {% if login %}<a href="{{ url_for('home') }}">Event page</a>{% else %}
+  <form method="post" action="{{ url_for('admin.logout') }}">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}"><button type="submit" class="btn secondary">Sign out</button>
+  </form>{% endif %}
+</div></header>
+{% if login %}
+<main class="login-layout"><section class="login-panel">
+  <div class="eyebrow"><i></i> Organizer portal</div>
+  <h1>Organizer sign-in</h1>
+  {% if configured %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <label for="password">Organizer password</label><input type="password" name="password" id="password" autocomplete="current-password" required>
+    {% if error %}<p role="alert" class="feedback">{{ error }}</p>{% endif %}
+    <button class="btn primary" type="submit">Sign in</button>
+  </form>
+  {% else %}<p>The event administrator needs to set the organizer password before sign-in opens.</p>{% endif %}
+</section></main>
+{% else %}
+<main class="wrap portal-main">
+  <div class="eyebrow"><i></i> Organizer portal</div><h1>Student check-in</h1>
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+  <p class="notice {{ category }}" role="status">{{ message }}</p>
+  {% endfor %}
+  {% if unavailable %}<p class="notice error" role="alert">The student roster is temporarily unavailable. <a href="{{ url_for('admin.roster') }}">Try again</a></p>
+  {% else %}
+  <dl class="totals">
+    <div><dt>Registered</dt><dd>{{ students|length }}</dd></div>
+    <div><dt>Checked in</dt><dd>{{ checked }}</dd></div>
+    <div><dt>Awaiting check-in</dt><dd>{{ students|length - checked }}</dd></div>
+  </dl>
+  <section class="roster" aria-labelledby="roster-heading">
+    <div class="roster-tools"><h2 id="roster-heading">Registered students</h2>
+    {% if students %}<div class="filters" id="filters" hidden>
+      <label>Find a student<input id="student-search" type="search" placeholder="Name or email" autocomplete="off"></label>
+      <label>Attendance<select id="attendance"><option value="">All students</option><option value="pending">Awaiting check-in</option><option value="present">Checked in</option></select></label>
+    </div>{% endif %}</div>
+    {% if students %}
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Student roster"><table>
+      <thead><tr><th scope="col">Student</th><th scope="col">Challenge track</th><th scope="col">Attendance</th><th scope="col">Action</th></tr></thead>
+      <tbody>{% for student in students %}
+        <tr data-status="{{ 'present' if student.checked_in_at else 'pending' }}">
+          <th scope="row" class="identity"><strong>{{ student.student_name }}</strong><span>{{ student.email }}</span></th>
+          <td>{{ student.track }}</td><td><span class="status">{{ 'Checked in' if student.checked_in_at else 'Awaiting check-in' }}</span></td>
+          <td><form method="post" action="{{ url_for('admin.check_in', student_id=student.id) }}">
+            <input type="hidden" name="csrf" value="{{ session.csrf }}"><input type="hidden" name="state" value="{{ 'pending' if student.checked_in_at else 'present' }}">
+            <button class="btn {{ 'secondary' if student.checked_in_at else 'primary' }}" type="submit" aria-label="{{ 'Undo check-in for' if student.checked_in_at else 'Check in' }} {{ student.student_name }}">{{ 'Undo check-in' if student.checked_in_at else 'Check in' }}</button>
+          </form></td>
+        </tr>
+      {% endfor %}</tbody>
+    </table></div><p id="no-match" class="empty" role="status" hidden>No students match these filters.</p>
+    {% else %}<p class="empty">No students have registered yet.</p>{% endif %}
+  </section>{% endif %}
+</main>{% endif %}
+</body></html>

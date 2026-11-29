@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f7ef">
+  <meta name="description" content="HackStart 2026, RIT’s first-year innovation hackathon. Explore the phases and tracks, meet the coordinators, and register for free.">
+  <title>HackStart 2026 · Rajalakshmi Institute of Technology</title>
+  <link rel="icon" href="{{ url_for('static', filename='bolt.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+  <script defer src="{{ url_for('static', filename='site.js') }}"></script>
+</head>
+<body>
+{% macro icon(id, size=24) -%}
+<svg class="icon" width="{{ size }}" height="{{ size }}" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-{{ id }}"></use></svg>
+{%- endmacro %}
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.3 1 3 14h7.8L9.4 23 21 9.3h-8.7Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2c0 3 2 5 5 5m9-7h4v2c0 3-2 5-5 5m-4 2v5m-4 2h8m-6-2h4"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM15 7v2m0 2v2m0 2v2"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v7"/></symbol>
+  <symbol id="i-idea" viewBox="0 0 24 24"><path d="M9 18v-2c0-2-4-3-4-7a7 7 0 0 1 14 0c0 4-4 5-4 7v2zM9 21h6m-5-9 2 2 2-2m-2 2v4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-2 18"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="1"/><path d="m4 17-2 3h20l-2-3m-10 2h4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20 3.9 12A5.2 5.2 0 0 1 12 5.5 5.2 5.2 0 0 1 20.1 12z"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3m14-8h3m-3 4h3m-3 4h3"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to event</a>
+<header><div class="wrap nav">
+  <a class="brand" href="#main" aria-label="HackStart 2026 home"><span class="mark">{{ icon('bolt',23) }}</span>HackStart<span class="brandyear">’26</span></a>
+  <nav aria-label="Main navigation"><a href="#journey">The journey</a><a href="#tracks">Tracks</a><a href="#contact">Contact</a></nav>
+  <button class="btn navbtn" data-register>Register now</button>
+</div></header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title"><div class="wrap herogrid">
+    <div class="herocopy"><span class="tag"><span class="smallstar">✳</span> National Hackathon</span>
+      <h1 id="hero-title">HackStart<span>2026<span class="cursor" aria-hidden="true">_</span></span></h1>
+      <h2>First-Year Innovation Hackathon</h2>
+      <p>Explore, learn, and build at Rajalakshmi Institute of Technology. Bring your first big idea to life.</p>
+      <div class="actions"><button class="btn primary" data-register>{{ icon('bolt',18) }} Register for free</button><a class="btn secondary" href="#tracks">Explore tracks</a></div>
+    </div>
+    <div class="art" role="img" aria-label="Illustration of a vintage green-screen computer and keyboard on engineering graph paper">
+      <span class="cross cross1">+</span><span class="cross cross2">+</span><span class="cross cross3">+</span><span class="cross cross4">+</span>
+      <div class="artlabel">RIT <b>/</b> CSE</div><div class="codechip">&lt;/&gt;</div><div class="spark"></div>
+      <img src="{{ url_for('static', filename='terminal.webp') }}" alt="" width="1160" height="850">
+      <div class="terminal-label"><i></i> SYSTEM READY</div>
+    </div>
+  </div></section>
+  <div class="facts"><div class="wrap factgrid">
+    <div><span class="fact-icon">{{ icon('cup') }}</span><p><strong>₹10,000</strong><small>Prize money</small></p></div>
+    <div><span class="fact-icon">{{ icon('ticket') }}</span><p><strong>Free entry</strong><small>Registration fee</small></p></div>
+    <div><span class="fact-icon">{{ icon('cap') }}</span><p><strong>RIT students</strong><small>First-year eligibility</small></p></div>
+  </div></div>
+  <section class="section wrap" id="journey"><div class="eyebrow"><i></i> Event roadmap</div><h2>The hackathon journey<span>.</span></h2>
+    <div class="phasegrid">
+    {% for title,desc,symbol in [('Idea Spark','Identify a problem and submit your idea.','idea'),('Build Your First','Develop your idea with guidance from mentors.','code'),('HackStart Challenge','Build together in a team-based mini hackathon.','laptop'),('Demo Day','Showcase your project and celebrate the awards.','cup')] %}
+      <article class="phase"><div class="cardhead"><small>Phase 0{{ loop.index }}</small>{{ icon(symbol,27) }}</div><h3>{{ title }}</h3><p>{{ desc }}</p></article>
+    {% endfor %}</div>
+  </section>
+  <section class="tracksection" id="tracks"><div class="section wrap"><div class="eyebrow"><i></i> Challenge tracks</div><h2>Pick your track<span>.</span></h2>
+    <div class="trackgrid">
+    {% for title,desc,symbol in [('App Mavericks','Design and develop impactful mobile applications.','phone'),('Social Impact','Create technology solutions for societal good.','heart'),('Smart Solutions','Build intelligent and innovative tech solutions.','chip')] %}
+      <article class="track"><div class="trackicon">{{ icon(symbol,28) }}</div><h3>{{ title }}</h3><p>{{ desc }}</p><button class="tracklink" data-register data-track="{{ title }}">Register for this track</button></article>
+    {% endfor %}</div>
+  </div></section>
+  <section class="section wrap" id="contact"><div class="eyebrow"><i></i> Contact</div><h2>Meet the coordinators<span>.</span></h2>
+    <div class="contactgrid"><div><h3>Student coordinators</h3><p>Mohamed Jamel S<br><a href="tel:+918825455681">88254 55681</a></p><p>V Ragavi Raksha<br><a href="tel:+917397287607">73972 87607</a></p></div><div><h3>Faculty coordinators</h3><p>Ms. Naga Sowjanya</p><p>Ms. Sri Janani</p></div><div><h3>Organizing committee</h3><p>Dr. Indumathi N <small>Organizer</small></p><p>Dr. Uma S <small>HoD / CSE</small></p><p>Dr. Neduncheliyan S <small>Dean / CSE</small></p><p>Dr. Maheswari R <small>Principal</small></p></div></div>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#main"><span class="mark">{{ icon('bolt',23) }}</span>HackStart ’26</a><p>Department of Computer Science and Engineering<br>in association with IEEE Student Branch – RIT</p><a href="{{ url_for('admin.roster') }}">Organizer sign-in</a></div></footer>
+<dialog id="registration" aria-labelledby="dialog-title">
+  <button class="close" type="button" aria-label="Close registration">×</button>
+  <div class="eyebrow"><i></i> HackStart 2026</div><h2 id="dialog-title">Register for free<span>.</span></h2>
+  <form id="signup" action="/register" method="post">
+    <label>Student name<input name="name" autocomplete="name" required maxlength="100"></label>
+    <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+    <label>Challenge track<select required name="track"><option value="">Choose your track</option>{% for track in tracks %}<option>{{ track }}</option>{% endfor %}</select></label>
+    <label class="check"><input name="eligible" type="checkbox" required value="yes"> I am a first-year student at RIT.</label>
+    <p class="feedback" role="alert" hidden></p><button class="btn primary submit" type="submit">Submit registration</button>
+  </form>
+  <div class="success" hidden><p>Your registration for <strong id="selected-track"></strong> is saved.</p><button type="button" class="btn primary done">Done</button></div>
+</dialog>
+</body></html>
